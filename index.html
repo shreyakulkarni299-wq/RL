@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4dce4">
+  <meta name="description" content="A little thing made by mehh, obviously.">
+  <title>A little thing for my Bestuuu ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #f4dce4;
+      --pink-deep: #eac6d2;
+      --paper: #fffaf5;
+      --paper-edge: #f0e6df;
+      --red: #922d43;
+      --red-dark: #752237;
+      --red-soft: #b66b7c;
+      --ink: #514348;
+      --muted: #9a8589;
+      --line: #e9cbd2;
+      --shadow: 0 18px 48px rgba(111, 48, 66, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(255,255,255,.55), transparent 33%),
+        radial-gradient(ellipse at 90% 88%, rgba(255,255,255,.36), transparent 30%),
+        var(--pink);
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .texture {
+      position: fixed; inset: 0; pointer-events: none; opacity: .17; z-index: 20;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+    }
+    .page-shell { min-height: 100svh; display: grid; place-items: center; padding: 34px 16px; position: relative; overflow: hidden; }
+    .doodle { position: fixed; color: rgba(146,45,67,.45); z-index: 0; font-family: Georgia,serif; pointer-events:none; animation: floaty 6s ease-in-out infinite; }
+    .doodle.one { top: 9%; left: 8%; font-size: 26px; }
+    .doodle.two { top: 19%; right: 9%; font-size: 19px; animation-delay: 1s; }
+    .doodle.three { bottom: 12%; left: 10%; font-size: 21px; animation-delay: 2s; }
+    .doodle.four { bottom: 18%; right: 8%; font-size: 25px; animation-delay: .7s; }
+    @keyframes floaty { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(6deg); } }
+    .screen { display: none; width: min(100%, 560px); position: relative; z-index: 1; animation: appear .55s ease both; }
+    .screen.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .paper {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid rgba(146,45,67,.11);
+      border-radius: 9px;
+      padding: clamp(30px, 7vw, 54px) clamp(22px, 7vw, 54px);
+      box-shadow: var(--shadow);
+      text-align: center;
+      isolation: isolate;
+    }
+    .paper::before { content:""; position:absolute; inset:12px; border:1px solid rgba(146,45,67,.08); border-radius:4px; pointer-events:none; z-index:-1; }
+    .heart-seal {
+      width: 78px; height: 78px; margin: 0 auto 25px; display:grid; place-items:center;
+      border: 1px solid #e5c4cc; border-radius:50%; background:#f9e9ed;
+      color:var(--red); font-size:31px; box-shadow: inset 0 0 0 5px rgba(255,255,255,.36);
+    }
+    .eyebrow { color:var(--red); font-size:10px; letter-spacing:.27em; font-weight:700; text-transform:uppercase; line-height:1.6; }
+    h1, h2, h3 { font-family:"Cormorant Garamond", Georgia, serif; }
+    .hero-title { margin: 13px 0 12px; font-size:clamp(46px, 10vw, 67px); font-weight:600; font-style:italic; line-height:.98; letter-spacing:-.035em; color:var(--red); }
+    .hero-subtitle { margin: 0 auto; max-width: 350px; font-family:"Cormorant Garamond", Georgia,serif; font-size:clamp(20px,4.8vw,25px); font-weight:400; line-height:1.35; color:#604e52; }
+    .hand-note { margin: 26px 0 0; color:var(--red-soft); font-family:"Caveat", cursive; font-size:25px; }
+    .tiny-note { color:var(--muted); font-family:"Cormorant Garamond",Georgia,serif; font-size:17px; font-style:italic; margin:22px 0 0; }
+    .button {
+      border: 0; border-radius: 999px; padding: 16px 27px; min-height:54px;
+      color:#fffaf5; background:var(--red); cursor:pointer; font-weight:700; letter-spacing:.02em;
+      box-shadow:0 9px 20px rgba(146,45,67,.17); transition:transform .2s, background .2s, box-shadow .2s;
+    }
+    .button:hover { transform:translateY(-2px); background:var(--red-dark); box-shadow:0 12px 24px rgba(146,45,67,.22); }
+    .button:active { transform:translateY(0); }
+    .button:focus-visible, .text-link:focus-visible, .envelope-button:focus-visible, input:focus-visible { outline:3px solid #d9aab6; outline-offset:4px; }
+    .main-action { margin-top:30px; min-width:210px; }
+    .text-link { border:0; background:transparent; color:var(--red); cursor:pointer; padding:7px 3px; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:5px; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:21px; }
+    .clue-title { margin:10px 0 20px; color:var(--red); font-size:clamp(42px,9vw,58px); font-style:italic; font-weight:600; line-height:.98; }
+    .clue-copy { max-width:420px; margin:0 auto; color:#5b4b4f; font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(21px,5vw,27px); font-weight:400; line-height:1.35; }
+    .tease { margin:9px auto 0; max-width:400px; color:#5b4b4f; font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(20px,4.8vw,25px); line-height:1.35; }
+    .hint-area { margin:23px auto 21px; min-height:36px; }
+    .revealed-hint { display:none; max-width:360px; margin:12px auto 0; color:var(--red); background:#f9edf0; border:1px dashed #dfbbc5; border-radius:9px; padding:11px 14px; font-family:"Caveat",cursive; font-size:23px; line-height:1.25; }
+    .revealed-hint.show { display:block; animation:appear .35s ease both; }
+    .hint-kicker { display:block; color:var(--red); font-family:"DM Sans",Arial,sans-serif; font-size:11px; font-weight:700; letter-spacing:.24em; margin-bottom:12px; }
+    .hint-word { display:block; color:var(--red); font-family:"Lora",Georgia,serif; font-size:clamp(27px,7vw,38px); font-weight:700; letter-spacing:.16em; line-height:1.2; margin-bottom:13px; }
+    .hint-detail { display:block; color:#5b4b4f; font-family:"Lora",Georgia,serif; font-size:clamp(16px,4.2vw,20px); font-weight:500; line-height:1.55; }
+    .code-label { margin: 7px 0 12px; color:var(--red); font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+    .code-input {
+      width:min(100%, 370px); height:62px; border:0; border-bottom:2px solid #d7aab5; border-radius:0;
+      outline:none; background:rgba(255,255,255,.42); color:var(--red); text-align:center;
+      font-family:"Cormorant Garamond",Georgia,serif; font-size:32px; letter-spacing:.72em; padding:6px 10px 3px 20px;
+      margin:0 auto 20px; display:block;
+    }
+    .code-input::placeholder { color:#eadde1; letter-spacing:.58em; }
+    .code-button { width:min(100%, 355px); font-family:"Cormorant Garamond",Georgia,serif; font-weight:600; font-size:23px; letter-spacing:.01em; color:var(--red); background:#fffaf5; border:1px solid #f3e6e8; box-shadow:0 9px 24px rgba(125,69,82,.09); }
+    .code-button:hover { color:white; }
+    .under-code { margin:17px 0 24px; font-family:"Cormorant Garamond",Georgia,serif; font-size:19px; font-style:italic; color:#8f7b7f; }
+    .error { min-height:22px; margin:12px 0 0; color:#a22b43; font-size:13px; }
+    .back-button { border:1px solid #e4c5cc; border-radius:20px; background:transparent; color:var(--red); font-family:"Cormorant Garamond",Georgia,serif; font-size:22px; font-weight:600; font-style:italic; padding:15px 34px; cursor:pointer; transition:background .2s; }
+    .back-button:hover { background:#faedf0; }
+    .success-title { color:var(--red); font-size:clamp(43px,9vw,58px); font-weight:600; font-style:italic; margin:12px 0 8px; line-height:1; }
+    .success-copy { color:#665459; font-family:"Cormorant Garamond",Georgia,serif; font-size:22px; font-weight:400; line-height:1.4; margin:0 auto 22px; max-width:360px; }
+    .envelope-wrap { display:grid; place-items:center; padding:8px 0 14px; }
+    .envelope-button { width:min(290px,75vw); height:190px; border:0; background:transparent; cursor:pointer; position:relative; perspective:900px; }
+    .envelope { position:absolute; inset:22px 0 0; background:#a9344d; border:1px solid #8d2c41; border-radius:5px; box-shadow:0 13px 25px rgba(115,38,57,.17); overflow:visible; }
+    .envelope::before { content:""; position:absolute; inset:0; z-index:2; background:linear-gradient(143deg,transparent 49.4%,#8f2c42 50%,transparent 50.8%),linear-gradient(217deg,transparent 49.4%,#8f2c42 50%,transparent 50.8%); }
+    .flap { position:absolute; top:0; left:0; right:0; height:100px; background:#c35d72; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .85s ease; z-index:4; border-top:1px solid #b24b62; }
+    .seal { position:absolute; z-index:5; top:63px; left:50%; transform:translateX(-50%); width:43px; height:43px; display:grid; place-items:center; border-radius:50%; color:var(--red); background:#fff1e9; border:1px solid #e8c9c0; font-size:22px; box-shadow:0 3px 10px rgba(75,22,35,.14); transition:opacity .3s; }
+    .letter-peek { position:absolute; left:10%; right:10%; bottom:13px; height:120px; display:grid; place-items:center; background:var(--paper); color:var(--red); border:1px solid #efe3de; z-index:1; font-family:"Caveat",cursive; font-size:26px; transition:transform .85s ease; }
+    .envelope-button.opened .flap { transform:rotateX(180deg); z-index:0; }
+    .envelope-button.opened .seal { opacity:0; }
+    .envelope-button.opened .letter-peek { transform:translateY(-70px); }
+    .envelope-instruction { color:#917c81; font-family:"Cormorant Garamond",Georgia,serif; font-size:18px; font-style:italic; margin:9px 0 0; }
+    .continue-button { display:none; margin:24px auto 0; }
+    .continue-button.show { display:inline-block; animation:appear .45s ease both; }
+    .letter-paper { text-align:left; padding:clamp(26px,6vw,48px) clamp(22px,6vw,48px); }
+    .letter-top { text-align:center; margin-bottom:26px; }
+    .letter-top .heart-seal { width:57px; height:57px; font-size:25px; margin-bottom:15px; }
+    .letter-top .eyebrow { letter-spacing:.2em; }
+    .letter-top h2 { color:var(--red); font-size:clamp(33px,7vw,43px); line-height:1; margin:8px 0 0; font-style:italic; }
+    .letter-body { color:#493d41; font-family:"Lora",Georgia,serif; font-size:clamp(18px,4.3vw,20px); font-weight:500; line-height:1.6; overflow-wrap:anywhere; }
+    .letter-body p { margin:0 0 17px; white-space:pre-line; }
+    .letter-body .salutation { color:var(--red); font-size:26px; margin-bottom:20px; }
+    .letter-body .final-note { color:var(--red); font-style:italic; margin-top:22px; }
+    .page-ending { text-align:center; padding:27px 8px 0; }
+    .ending-ornament { color:#b66b7c; letter-spacing:.28em; font-size:13px; }
+    .page-ending p { color:#927e82; font-family:"Cormorant Garamond",Georgia,serif; font-size:18px; line-height:1.5; margin:13px 0 0; }
+    .page-ending .signature { color:var(--red); font-family:"Caveat",cursive; font-size:29px; margin-top:10px; }
+    .back-to-start { margin:27px auto 0; padding:12px 24px; border:1px solid #e4c5cc; border-radius:999px; background:rgba(255,250,245,.72); color:var(--red); font-family:"Cormorant Garamond",Georgia,serif; font-size:19px; font-weight:600; cursor:pointer; transition:background .2s, transform .2s; }
+    .back-to-start:hover { background:#faedf0; transform:translateY(-2px); }
+    .back-to-start:focus-visible { outline:3px solid #d9aab6; outline-offset:4px; }
+    .footer { text-align:center; margin:18px 0 0; color:#a3828b; font-size:9px; letter-spacing:.18em; text-transform:uppercase; }
+    @media (max-width:520px) {
+      .page-shell { padding:22px 12px; }
+      .paper { padding:31px 20px; }
+      .heart-seal { width:68px; height:68px; margin-bottom:21px; }
+      .code-input { height:56px; }
+      .doodle.one { left:4%; top:5%; }.doodle.two { right:4%; top:15%; }.doodle.three { left:4%; bottom:7%; }.doodle.four { right:5%; bottom:12%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="texture" aria-hidden="true"></div>
+  <span class="doodle one" aria-hidden="true">♡</span>
+  <span class="doodle two" aria-hidden="true">✧</span>
+  <span class="doodle three" aria-hidden="true">✧</span>
+  <span class="doodle four" aria-hidden="true">♡</span>
+
+  <main class="page-shell">
+    <!-- SECTION 1: Intro -->
+    <section class="screen active" id="section1" aria-labelledby="welcomeTitle">
+      <div class="paper">
+        <div class="heart-seal" aria-hidden="true">♡</div>
+        <div class="eyebrow">A little thing I made for you</div>
+        <h1 class="hero-title" id="welcomeTitle">Heyyy Bestuuuuuu</h1>
+        <p class="hero-subtitle">I made something for you don't ask whyy</p>
+        <p class="hand-note">Made by mehh, obviously</p>
+        <p class="tiny-note">There's one tiny thing inside ♡</p>
+        <button class="button main-action" id="startButton" type="button">okay, let's see ♡</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Birthday clue and code -->
+    <section class="screen" id="section2" aria-labelledby="clueTitle">
+      <div class="paper">
+        <div class="heart-seal" aria-hidden="true">♡</div>
+        <div class="eyebrow">WAIT, ONE THING 😂</div>
+        <h2 class="clue-title" id="clueTitle">Okay, one tiny thing first.</h2>
+        <p class="clue-copy">There's a little code to figure out — it's made from our birthdays. 💗</p>
+        <p class="tease">Hint dile ahe, pn vichar kar yeday jara 😂</p>
+
+        <div class="hint-area">
+          <button class="text-link" id="hintButton" type="button" aria-expanded="false" aria-controls="revealedHint">pssst... here is your hint</button>
+          <div class="revealed-hint" id="revealedHint" role="status">
+            <span class="hint-kicker">THE HINT IS</span>
+            <strong class="hint-word">BIRTHDAYS</strong>
+            <span class="hint-detail">Mine first, yours next. Just the day numbers, okay? Don't make it complicated 😂</span>
+          </div>
+        </div>
+
+        <form id="codeForm" novalidate>
+          <p class="code-label">OKAY, WHAT'S THE CODE?</p>
+          <input class="code-input" id="codeInput" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="••••" aria-label="Enter the four digit code">
+          <button class="button code-button" type="submit">that's the code ♡</button>
+          <p class="error" id="codeError" role="alert" aria-live="polite"></p>
+        </form>
+        <p class="under-code">The hint is right above, yedya 😂</p>
+        <button class="back-button" id="backButton" type="button">wait, go back</button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Handmade envelope reveal -->
+    <section class="screen" id="section3" aria-labelledby="foundTitle">
+      <div class="paper">
+        <div class="heart-seal" aria-hidden="true">♡</div>
+        <div class="eyebrow">YOU GOT IT 😂</div>
+        <h2 class="success-title" id="foundTitle">Yayyy, Bestuuu!</h2>
+        <p class="success-copy">Okay, now there's actually something waiting inside. Open ittt 💗</p>
+        <div class="envelope-wrap">
+          <button class="envelope-button" id="envelopeButton" type="button" aria-label="Open the cherry red envelope">
+            <span class="envelope">
+              <span class="letter-peek">a little note for you ♡</span>
+              <span class="flap"></span>
+              <span class="seal">♡</span>
+            </span>
+          </button>
+        </div>
+        <p class="envelope-instruction" id="envelopeInstruction">Tap the envelope, yedya ♡</p>
+        <button class="button continue-button" id="continueButton" type="button">open my letter ♡</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Letter -->
+    <section class="screen" id="section4" aria-labelledby="letterHeading">
+      <article class="paper letter-paper">
+        <header class="letter-top">
+          <div class="heart-seal" aria-hidden="true">♡</div>
+          <div class="eyebrow">MADE BY MEHH, OBVIOUSLY</div>
+          <h2 id="letterHeading">A little letter for you</h2>
+        </header>
+
+        <div class="letter-body">
+          <p class="salutation">Hellooo 💗,</p>
+
+          <p>Uk mi kharach khup happy ahe he aikun ki tu khup chhan abhyas kartoy. Asach mast abhyas kar ani chhan marks gheee!</p>
+
+          <p>Uk , mi 5 books order kelay ata te pan vachnar ahe. Like, avlay mala reading. College pan suru hotay yaar ata Monday pasun. Khara jau vatena yaar mala. Like syllabus baghitla mi, danger ahe yaar. Hope so karen mi nit sagla. Hmmm... bas, ata he bolna.</p>
+
+          <p>Ata jara yede sarkha bolnar ahe mi ani tula ofc aikava lagnar ahe bcz youu don't have any other option 😆.</p>
+
+          <p>Uk, mi tula sarkha Mismatched baddal sangat aste bcz yaar kharach te special ahe. Like tytla song "Ishq Hai 🫠" te maza fav ahe ani forever rahnar. Like, asa ek divas jat nahi mi te gana aikat nahi.</p>
+
+          <p>Ani I don't know if u know pan te gana tu snap takla hota mi tevha pasun aikyle ani te maza fav zhalay 😚.</p>
+
+          <p>Ani tula vatel evdha kay ahe tya song madhe, but mi jevha pan te song aikte mala tuzi athvan yete. Like, tyat ek line ahe, "Tumse mile toh kuch ghaunguni see hone lagi hain sardiyann..✨" Like tu bhetlay pasun mazi life change zhalay.</p>
+
+          <p>Yaar, eka divas tuzyashivay na bolta nahi rahu shakat mi, he vegle Goshta ahe, ata
+Rahu sakte  bcz tula pan abhyasavar focus karaycha ahe ani mala pan. UK tyat ajun ek line ahe "Tu dikhe ya na dikhe, teri khushbuu khu ba khu...✨"
+Like, apla bolna hou de ya na hou de, aplyatla bond nahi badalnar and maza tuzyavaracha prem kadhi kami nahi honar.🫶🏻💗</p>
+
+          <p>Tuuu khuppppp mhnjeee khupppppppp special ahessssss mazayyy sathi ani nehami rahnar okayyyyy
+Yarrr mala khupp avdta tula ase chote chote surprise dyla tuzay Sathi videos banvyla collage karyla letters lihayla ✨🫠
+Uk he sagle karta karta mala khup new ideas suchtet ani majja yete he Sagla karyla tuzay sathii 🌟 </p>
+
+          <p>Ani ha he Sagla mi fakat mazayyy imp person's Sathi karte ani te mhnje Aaii Baba anii tuuu tycha nanatr saglat jast maza Vishwas konavar asel tar to tu ahes
+Te maze bestfriends ahet tasa tuuu pn maza best bestttfreind ahesssssss 🫶🏻🫂</p>
+
+          <p>Br bass ata maza vede pan khup bolay yedya sarkha mi , manavar nako gheu, aikun sodun de.</p>
+
+          <p>Karan mi yedich ahe. 😂
+Anii haaa ata please kashycha guilt nko vatun gheuuu..</p>
+
+          <p>Mala tula ase gift dyla avdta ani mi denar okayyyyy 😁✨</p>
+
+          <p class="final-note">Okayyyyy byeee! Loveeeeeeeee youuuuuuuuuu- bestfrienddddd 🌷💗
+
+Hope youu like itt 🫶🏻</p>
+        </div>
+
+        <div class="page-ending">
+          <div class="ending-ornament">✧ &nbsp; ────── ♡ ────── &nbsp; ✧</div>
+          <p>Just a little something from me to you.</p>
+          <div class="signature">Your bestfriend, Shreya ♡</div>
+          <div class="ending-ornament" aria-hidden="true">♡</div>
+          <button class="back-to-start" id="backToStartButton" type="button">go to beginning ↑</button>
+        </div>
+      </article>
+      <p class="footer">MADE WITH CARE · JUST FOR YOU ♡</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const screens = [...document.querySelectorAll('.screen')];
+      const codeForm = document.getElementById('codeForm');
+      const codeInput = document.getElementById('codeInput');
+      const codeError = document.getElementById('codeError');
+      const hintButton = document.getElementById('hintButton');
+      const revealedHint = document.getElementById('revealedHint');
+      const envelopeButton = document.getElementById('envelopeButton');
+      const envelopeInstruction = document.getElementById('envelopeInstruction');
+      const continueButton = document.getElementById('continueButton');
+      let envelopeOpened = false;
+
+      function showScreen(id) {
+        screens.forEach(screen => {
+          const active = screen.id === id;
+          screen.classList.toggle('active', active);
+          screen.setAttribute('aria-hidden', String(!active));
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('startButton').addEventListener('click', () => showScreen('section2'));
+      document.getElementById('backButton').addEventListener('click', () => {
+        codeError.textContent = '';
+        codeInput.value = '';
+        showScreen('section1');
+      });
+
+      hintButton.addEventListener('click', () => {
+        const expanded = hintButton.getAttribute('aria-expanded') === 'true';
+        hintButton.setAttribute('aria-expanded', String(!expanded));
+        revealedHint.classList.toggle('show', !expanded);
+        hintButton.textContent = expanded ? 'pssst... here is your hint' : 'okay okay, one more hint 😂';
+      });
+
+      codeInput.addEventListener('input', () => {
+        codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 4);
+        codeError.textContent = '';
+      });
+
+      codeForm.addEventListener('submit', event => {
+        event.preventDefault();
+        if (codeInput.value === '1131') {
+          codeError.textContent = '';
+          showScreen('section3');
+        } else {
+          codeError.textContent = 'Nopeee 😂 Try once more, Bestuuu.';
+          codeInput.value = '';
+          codeInput.focus();
+        }
+      });
+
+      envelopeButton.addEventListener('click', () => {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        envelopeButton.classList.add('opened');
+        envelopeInstruction.textContent = 'There you gooo, your little note is open 💗';
+        window.setTimeout(() => continueButton.classList.add('show'), 750);
+      });
+
+      continueButton.addEventListener('click', () => showScreen('section4'));
+
+      document.getElementById('backToStartButton').addEventListener('click', () => {
+        codeError.textContent = '';
+        codeInput.value = '';
+        hintButton.setAttribute('aria-expanded', 'false');
+        hintButton.textContent = 'pssst... here is your hint';
+        revealedHint.classList.remove('show');
+        envelopeOpened = false;
+        envelopeButton.classList.remove('opened');
+        envelopeInstruction.textContent = 'Tap the envelope, yedya ♡';
+        continueButton.classList.remove('show');
+        showScreen('section1');
+      });
+    })();
+  </script>
+</body>
+</html>
